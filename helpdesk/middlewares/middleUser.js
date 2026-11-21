@@ -1,5 +1,6 @@
 const mod = require("../models/modfunc")
 const {authc} = require("../helpers/Auth")
+const jwt = require("jsonwebtoken")
 
 function validar(valor, http){
     const colunas = valor
@@ -166,5 +167,26 @@ function validar(valor, http){
     }
 }
 
-module.exports = validar
+async function verify(req, res, next) {
+   try{
+            const bearer = req.headers.authorization
+            console.log(req.headers.authorization)
+            const token3 = bearer.split(" ")
+            const autorizacao = await jwt.verify(token3[1], process.env.SECRET) 
+             console.log(token3[1])
+            console.log(autorizacao.usu)  
+            if(autorizacao.usu == req.params.id){
+               next() 
+            }else{
+               
+      return res.status(401).json({mensagem:"Não autorizado"}) 
+            }        
+   }catch(err){
+    console.log(err)
+      return res.status(401).json({mensagem:"Não autorizado"})
+   }
+}
+
+
+module.exports = {validar, verify}
 
