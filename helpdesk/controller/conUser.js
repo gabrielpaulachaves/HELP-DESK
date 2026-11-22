@@ -56,6 +56,7 @@ const login = async(req, res)=>{
 
 const alterar = async(req, res)=>{
     try{
+        console.log(req.iddousuario)
         const id = req.params.id
         const attfun = req.attfun
  

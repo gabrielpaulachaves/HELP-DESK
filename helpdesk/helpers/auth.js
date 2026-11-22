@@ -16,9 +16,9 @@ async function comparar(senha, hash) {
    return comparando
 }
 
-async function tjwt(usu){
+async function tjwt(id){
 
-   const token = jwt.sign({usu}, process.env.SECRET, {expiresIn: process.env.EXPIRES})
+   const token = jwt.sign({id}, process.env.SECRET, {expiresIn: process.env.EXPIRES})
    
    console.log(token)
    return token

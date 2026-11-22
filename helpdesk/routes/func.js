@@ -1,7 +1,7 @@
 const express = require("express")
 const router = express.Router()
 const mod = require("../models/modfunc")
-const {validar, verify} = require("../middlewares/middleUser")
+const {validar, verify, isigual} = require("../middlewares/middleUser")
 const control = require("../controller/conUser")
 
 
@@ -21,7 +21,7 @@ router.post("/", validar(["nome","usuario", "senha", "funcao", "setor_id"] ,"pos
 
 router.post("/login", validar(["usuario", "senha"], "login"),control.login)
 
-router.patch("/:id", validar(["nome", "senha"], "patch"), verify,control.alterar)
+router.patch("/:id", verify, isigual,validar(["nome", "senha"], "patch"), control.alterar)
 
 
 

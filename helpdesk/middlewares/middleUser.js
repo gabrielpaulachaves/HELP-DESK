@@ -170,23 +170,27 @@ function validar(valor, http){
 async function verify(req, res, next) {
    try{
             const bearer = req.headers.authorization
-            console.log(req.headers.authorization)
             const token3 = bearer.split(" ")
-            const autorizacao = await jwt.verify(token3[1], process.env.SECRET) 
-             console.log(token3[1])
-            console.log(autorizacao.usu)  
-            if(autorizacao.usu == req.params.id){
-               next() 
-            }else{
-               
-      return res.status(401).json({mensagem:"Não autorizado"}) 
-            }        
+            const autorizacao = await jwt.verify(token3[1], process.env.SECRET) //se for valido, ele retorna o payload decodificado
+            req.iddousuario = autorizacao.id
+               next()           
    }catch(err){
     console.log(err)
       return res.status(401).json({mensagem:"Não autorizado"})
    }
 }
+async function isigual(req, res, next) {
+        try{
+            if(req.iddousuario === Number(req.params.id)){
+                res.status(200).json({mensagem: "Autorizado"})
+                next()
+            }else{
+                return res.status(403).json({mensagem:"Não foi permitido alterar esse usuário"})
+            }
+        }catch(err){
+            return res.status(401).json({mensagem:"Não autorizado"})
+        }
+}
 
-
-module.exports = {validar, verify}
+module.exports = {validar, verify, isigual}
 
