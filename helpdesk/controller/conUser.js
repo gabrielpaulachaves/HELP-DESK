@@ -1,4 +1,3 @@
-const express = require("express")
 const mod = require("../models/modfunc")
 const {authc, comparar, tjwt} = require("../helpers/Auth")
 

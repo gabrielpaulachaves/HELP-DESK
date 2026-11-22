@@ -182,7 +182,6 @@ async function verify(req, res, next) {
 async function isigual(req, res, next) {
         try{
             if(req.iddousuario === Number(req.params.id)){
-                res.status(200).json({mensagem: "Autorizado"})
                 next()
             }else{
                 return res.status(403).json({mensagem:"Não foi permitido alterar esse usuário"})
