@@ -7,6 +7,7 @@ const validar = require("../middlewares/middleTicket")
 
 
 
+
 router.post("/", verify, validar(["titulo", "descricao"], "post"), control.abrir)
 
 
