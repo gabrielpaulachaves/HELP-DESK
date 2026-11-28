@@ -8,23 +8,27 @@ const {verify} = require("../middlewares/middleUser")
 const validar = require("../middlewares/middleTicket")
 
 
-router.get("/", verify,async(req, res)=>{
+router.get("/", verify, async(req, res)=>{
     try{
-       const iddofuncionario = req.iddousuario   
-    const funcionario = await modfun.findAll({where: idfuncionario = iddofuncionario},{include: mdsetor})
-    
+    const iddofuncionario = req.iddousuario   
+    const funcionario = await modfun.findOne({where:{idfuncionario: iddofuncionario}, attributes: ["nome", "usuario", "funcao"], include:{model: mdsetor, attributes:["setor"]}})
+    const setor = await mdsetor.findOne({where:{setor:"TI"}, attributes:["setor"]})
+    console.log("logo abaixo")
+    console.log(funcionario.setor.dataValues.setor)
+    console.log(setor.dataValues.setor)
 
-    if(funcionario.setor == "TI"){
-        const ticket = await mod.findAll()
+    if(funcionario.setor.dataValues.setor == setor.dataValues.setor){
+        const ticket = await mod.findAll({attributes: ["idticket", "titulo", "descricao", "status", "createdAt"], include:{model: modfun, as:"relator", attributes: ["nome"], include:{model: mdsetor, attributes:["setor"]}}})
         res.status(200).json(ticket)
     }else if(funcionario.setor != "TI"){
-        const ticket = await mod.findAll({where: relator_id = iddofuncionario})
+        const ticket = await mod.findAll({attributes: ["idticket", "titulo", "descricao", "status", "createdAt"], where: {relator_id: iddofuncionario}, include:{model: modfun, as:"relator", attributes: ["nome"], include:{model: mdsetor, attributes:["setor"]}}})
         res.status(200).json(ticket)
     }else{
         res.status(404).json({mensagem: "Erro ao buscar"})
     }  
     }catch(err){
         res.status(500).json({mensagem: "Erro interno"})
+        console.log(err)
     }   
 })
 
