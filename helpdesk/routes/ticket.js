@@ -6,7 +6,7 @@ const modfun = require("../models/modfunc")
 const control = require("../controller/conTicket")
 const {verify} = require("../middlewares/middleUser")
 const validar = require("../middlewares/middleTicket")
-
+const {isadmin} = require("../helpers/Auth")
 
 router.get("/", verify, async(req, res)=>{
     try{
@@ -35,7 +35,7 @@ router.get("/", verify, async(req, res)=>{
 
 router.post("/", verify, validar(["titulo", "descricao"], "post"), control.abrir)
 
-
+router.patch("/:id", verify, isadmin, validar(["status"], "patch"), control.alterar)
 
 
 module.exports = router
