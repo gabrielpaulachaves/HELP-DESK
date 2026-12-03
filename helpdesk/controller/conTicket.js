@@ -24,7 +24,7 @@ const alterar = async(req, res)=>{
       
       const ticket = await mod.findOne({where: {idticket: id}})
       const ticketalterado = await mod.update(attick,{where: {idticket: id}})
-      console.log(ticket)
+      console.log(ticketalterado)
       if(!ticket){
          return res.status(404).json({mensagem: "ticket não existe"})
       }else{
@@ -37,3 +37,6 @@ const alterar = async(req, res)=>{
 }
 
 module.exports = {abrir, alterar}
+
+//primeiro teste: mandar atualizar um ticket com mesmo status duas vezes = [1]
+//segundo teste: mandar atualizar um ticket com id que nao existe = [0]
