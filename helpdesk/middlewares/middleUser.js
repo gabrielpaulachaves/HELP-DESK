@@ -197,9 +197,10 @@ async function isadmin(req, res, next){
       const iddofuncionario = req.iddousuario 
          const funcionario = await mod.findOne({where: {idfuncionario: iddofuncionario}, include:{model: mdsetor, attributes: ["setor"]}})
 
-         if(!process.env.SETOR_ADM){
-            return res.status(400).json({mensagem:"Variável de ambiente não definida"})
-         }else if(funcionario.setor.dataValues.setor == process.env.SETOR_ADM){
+         if(!funcionario) return res.status(400).json({mensagem:"Usuário não existe"})
+         if(!process.env.SETOR_ADM) return res.status(400).json({mensagem:"Variável de ambiente não definida"})
+            
+         else if(funcionario.setor.dataValues.setor == process.env.SETOR_ADM){
             next()
          }else{
             return res.status(403).json({mensagem:"você não tem permissão para fazer isso"})
