@@ -1,8 +1,6 @@
-const express = require("express")
 const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
-const modfun = require("../models/modfunc")
-const mdsetor = require("../models/modsetor")
+
 
 const saltRounds = 10
 
