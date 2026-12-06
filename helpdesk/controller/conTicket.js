@@ -27,6 +27,8 @@ const alterar = async(req, res)=>{
       console.log(ticketalterado)
       if(!ticket){
          return res.status(404).json({mensagem: "ticket não existe"})
+      }else if(ticket.status === req.body.status){
+         return res.status(400).send({mensagem:`Erro ao alterar status, o desse ticket já está como ${req.body.status}`}) 
       }else{
          return res.status(204).send(ticketalterado) 
       }   
