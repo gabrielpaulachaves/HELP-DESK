@@ -1,5 +1,6 @@
 const mod = require("../models/modfunc")
-const {authc} = require("../helpers/Auth")
+const mdsetor = require("../models/modsetor")
+const {authc} = require("../helpers/auth")
 const jwt = require("jsonwebtoken")
 
 function validar(valor, http){
@@ -191,5 +192,25 @@ async function isigual(req, res, next) {
         }
 }
 
-module.exports = {validar, verify, isigual}
+async function isadmin(req, res, next){
+   try{
+      const iddofuncionario = req.iddousuario 
+         const funcionario = await mod.findOne({where: {idfuncionario: iddofuncionario}, include:{model: mdsetor, attributes: ["setor"]}})
+
+         if(!process.env.SETOR_ADM){
+            return res.status(400).json({mensagem:"Variável de ambiente não definida"})
+         }else if(funcionario.setor.dataValues.setor == process.env.SETOR_ADM){
+            next()
+         }else{
+            return res.status(403).json({mensagem:"você não tem permissão para fazer isso"})
+         }
+   }catch(err){
+      console.log(err)
+      return res.status(500).json({mensagem:"erro interno"})
+      
+   }
+   
+}
+
+module.exports = {validar, verify, isigual, isadmin}
 

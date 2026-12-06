@@ -23,14 +23,14 @@ const alterar = async(req, res)=>{
        const id = req.params.id
       
       const ticket = await mod.findOne({where: {idticket: id}})
-      const ticketalterado = await mod.update(attick,{where: {idticket: id}})
-      console.log(ticketalterado)
+      
       if(!ticket){
          return res.status(404).json({mensagem: "ticket não existe"})
-      }else if(ticket.status === req.body.status){
-         return res.status(400).send({mensagem:`Erro ao alterar status, o desse ticket já está como ${req.body.status}`}) 
+      }else if(ticket.status === attick.status){
+         return res.status(400).send({mensagem:`Erro ao alterar status, o status desse ticket já está como ${attick.status}`}) 
       }else{
-         return res.status(204).send(ticketalterado) 
+         await mod.update(attick,{where: {idticket: id}})
+         return res.status(204).send() 
       }   
    }catch(err){
                res.status(500).json({mensagem: "erro interno por parte da configuração"}) 

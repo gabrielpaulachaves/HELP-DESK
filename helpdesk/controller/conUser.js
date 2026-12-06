@@ -1,5 +1,5 @@
 const mod = require("../models/modfunc")
-const {authc, comparar, tjwt} = require("../helpers/Auth")
+const {authc, comparar, tjwt} = require("../helpers/auth")
 
 
 const cadastrar = async(req, res)=>{

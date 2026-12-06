@@ -24,25 +24,8 @@ async function tjwt(id){
    return token
 }
 
-async function isadmin(req, res, next){
-   try{
-      const iddofuncionario = req.iddousuario 
-         const funcionario = await modfun.findOne({where: {idfuncionario: iddofuncionario}, include:{model: mdsetor, attributes: ["setor"]}})
-         const setor = await mdsetor.findOne({where:{setor:"TI"}, attributes:["setor"]})
 
-         if(funcionario.setor.dataValues.setor == setor.dataValues.setor){
-            next()
-         }else{
-            return res.status(403).json({mensagem:"você não tem permissão para fazer isso"})
-         }
-   }catch(err){
-      return res.status(500).json({mensagem:"erro interno"})
-      console.log(err)
-   }
-   
-}
-
-module.exports = {authc, comparar, tjwt, isadmin}
+module.exports = {authc, comparar, tjwt}
 
 //token: Texto entregue no login, é separado por cabeçalho.payload.assinatura (cabeçalho = algoritimo, payload = dados inseridos, como o usuario dono daquele token e quando expira. A assinatura é uma conta feita encima do cabeçalho e payload). cabeçalho + payload = conteudo
 //como assinatura é feita = funcao de hash aplicada sobre o conteudo + senha secreta, isso se da a assinatura. A assinatura é calculada sempre a partir do payload antigo, se o payload é alterado, a assinatura NAO muda. Para poder passar com o payload adulterado, ele precisará da senha secreta (o segredo) para calcular uma assinatura nova

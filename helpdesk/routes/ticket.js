@@ -4,9 +4,9 @@ const mod = require("../models/modticket")
 const mdsetor = require("../models/modsetor")
 const modfun = require("../models/modfunc")
 const control = require("../controller/conTicket")
-const {verify} = require("../middlewares/middleUser")
+const {verify, isadmin} = require("../middlewares/middleUser")
 const validar = require("../middlewares/middleTicket")
-const {isadmin} = require("../helpers/Auth")
+
 
 router.get("/", verify, async(req, res)=>{
     try{
