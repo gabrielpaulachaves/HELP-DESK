@@ -6,8 +6,6 @@ const modfun = require("../models/modfunc")
 const control = require("../controller/conTicket")
 const {verify, isadmin} = require("../middlewares/middleUser")
 const validar = require("../middlewares/middleTicket")
-const { where } = require("sequelize")
-
 
 
 router.get("/", verify, async(req, res)=>{
@@ -16,16 +14,15 @@ router.get("/", verify, async(req, res)=>{
     const funcionario = await modfun.findOne({where:{idfuncionario: iddofuncionario}, attributes: ["nome", "usuario", "funcao"], include:{model: mdsetor, attributes:["setor"]}})
         
         const where = {}
-    
-    if(funcionario.setor.dataValues.setor == process.env.SETOR_ADM){
-        
+    if(!funcionario) return res.status(404).json({mensagem:"Usuário não existe"})
 
-    }else{
-        where.relator_id = iddofuncionario        
+    if(funcionario.setor.dataValues.setor != process.env.SETOR_ADM){
+        where.relator_id = iddofuncionario 
+
     }
-    const ticket = {attributes: ["idticket", "titulo", "descricao", "status", "createdAt"], where: where, include:{model: modfun, as:"relator", attributes: ["nome"], include:{model: mdsetor, attributes:["setor"]}}}
+    const buscafiltrada = {attributes: ["idticket", "titulo", "descricao", "status", "createdAt"], where: where, include:{model: modfun, as:"relator", attributes: ["nome"], include:{model: mdsetor, attributes:["setor"]}}}
 
-    const exibir = await mod.findAll(ticket)
+    const exibir = await mod.findAll(buscafiltrada)
 
             res.status(200).json(exibir)
 

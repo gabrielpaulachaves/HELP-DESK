@@ -8,7 +8,7 @@ const control = require("../controller/conUser")
 
 
 
-router.get("/", async(req, res)=>{
+router.get("/", verify,async(req, res)=>{
     try{
         req.body
       const func = await mod.findAll({attributes: ["idfuncionario", "nome", "usuario", "funcao"], order:[["idfuncionario", "DESC"]], include:{model: mdsetor, attributes:["setor"]}})
