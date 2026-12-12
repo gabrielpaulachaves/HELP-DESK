@@ -59,7 +59,7 @@ const alterar = async(req, res)=>{
         const attfun = req.attfun
         
         if(attfun.senha){
-            attfun[senha] = authc(attfun.senha)
+            attfun["senha"] = await authc(attfun.senha)
         }
         await mod.update(attfun, {where: {idfuncionario: id}})
         return res.status(204).send()  

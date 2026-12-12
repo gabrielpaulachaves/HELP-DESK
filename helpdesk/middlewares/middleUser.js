@@ -1,6 +1,5 @@
 const mod = require("../models/modfunc")
 const mdsetor = require("../models/modsetor")
-const {authc} = require("../helpers/auth")
 const jwt = require("jsonwebtoken")
 
 function validar(valor, http){
