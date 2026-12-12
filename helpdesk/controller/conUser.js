@@ -55,11 +55,13 @@ const login = async(req, res)=>{
 
 const alterar = async(req, res)=>{
     try{
-        console.log(req.iddousuario)
         const id = req.params.id
         const attfun = req.attfun
- 
-            await mod.update(attfun, {where: {idfuncionario: id}})
+        
+        if(attfun.senha){
+            attfun[senha] = authc(attfun.senha)
+        }
+        await mod.update(attfun, {where: {idfuncionario: id}})
         return res.status(204).send()  
 
     }catch(err){

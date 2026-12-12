@@ -146,7 +146,7 @@ function validar(valor, http){
                                 if(body[key].length < 8 ||  body[key].length > 20){
                                     return res.status(400).json({mensagem: "Só é permitido o mínimo de 8 caracteres e o máximo de 20 caracteres"})
                                 }else{
-                                    attfun[key] = await authc(body[key])
+                                    attfun[key] = body[key]
                                 }
                                 }
                     }else{

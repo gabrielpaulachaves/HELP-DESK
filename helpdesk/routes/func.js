@@ -10,10 +10,10 @@ const control = require("../controller/conUser")
 
 router.get("/", verify,async(req, res)=>{
     try{
-        req.body
-      const func = await mod.findAll({attributes: ["idfuncionario", "nome", "usuario", "funcao"], order:[["idfuncionario", "DESC"]], include:{model: mdsetor, attributes:["setor"]}})
+      const func = await mod.findAll({attributes: ["nome", "usuario", "funcao"], order:[["idfuncionario", "DESC"]], include:{model: mdsetor, attributes:["setor"]}})
       res.status(200).json(func)
-    }catch{
+    }catch(err){
+      console.log(err)
        res.status(500).json({mensagem: "erro interno"}) 
     }
 })
