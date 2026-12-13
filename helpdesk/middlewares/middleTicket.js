@@ -1,5 +1,3 @@
-const express = require("express")
-
 
 function validar(valor, http){
     const colunas = valor
