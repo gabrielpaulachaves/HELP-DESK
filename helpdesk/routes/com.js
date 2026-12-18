@@ -1,11 +1,11 @@
 const express = require("express")
 const router = express.Router()
 const mod = require("../models/modcom")
-const {verify} = require("../middlewares/middleUser")
+const {validar, verify} = require("../middlewares/middleUser")
 const mdticket = require("../models/modticket")
 const mdsetor = require("../models/modsetor")
 const modfun = require("../models/modfunc")
-
+const control = require("../controller/conComentario")
 
 router.get("/:id", verify, async(req, res)=>{
     try{
