@@ -1,7 +1,7 @@
 const express = require("express")
 const router = express.Router()
 const mod = require("../models/modcom")
-const {validar, verify} = require("../middlewares/middleUser")
+const {validar, verify} = require("../middlewares/middleCom")
 const mdticket = require("../models/modticket")
 const mdsetor = require("../models/modsetor")
 const modfun = require("../models/modfunc")

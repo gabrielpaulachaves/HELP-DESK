@@ -18,9 +18,12 @@ const comentar = async(req, res)=>{
        if(!ticket){
             return res.status(404).json({mensagem: "Ticket não existe"})
         }else{
-            if(ticket.relator_id !== escritorid && funcionario.setor.idsetor !== process.env.SETOR_ADM){
+            if(ticket.relator_id !== escritorid && funcionario.setor.dataValues.setor != process.env.SETOR_ADM !== process.env.SETOR_ADM){
                 return res.status(401).json({mensagem: "Você não tem permissão para publicar um comentário nesse ticket"})
         }
+        }
+        if(ticket.status == "solucionado"){
+                return res.status(403).json({mensagem: "Não é mais permitido comentar nesse ticket"})
         }
         
     const novocom = await mod.create({
@@ -28,6 +31,7 @@ const comentar = async(req, res)=>{
             escritor_id: escritorid,
             comentario: newcom.comentario
     })
+    return res.status(201).json({escritor:novocom.escritor_id, comentario:novocom.comentario})
     }catch(err){
          res.status(500).json({mensagem: "erro interno por parte da configuração"}) 
        console.log(err)
