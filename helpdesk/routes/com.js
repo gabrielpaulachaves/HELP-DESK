@@ -1,7 +1,8 @@
 const express = require("express")
 const router = express.Router()
 const mod = require("../models/modcom")
-const {validar, verify} = require("../middlewares/middleCom")
+const validar = require("../middlewares/middleCom")
+const {verify} = require("../middlewares/middleUser")
 const mdticket = require("../models/modticket")
 const mdsetor = require("../models/modsetor")
 const modfun = require("../models/modfunc")
@@ -12,7 +13,7 @@ router.get("/:id", verify, async(req, res)=>{
         const iddofuncionario = req.iddousuario 
         const idticket = req.params.id
         const ticket = await mdticket.findOne({where: {idticket: idticket}})
-        const vendocomentarios = await mod.findAll({where: {ticket_id: idticket}})
+        const vendocomentarios = await mod.findAll({where: {ticket_id: idticket}, attributes:["comentario"],include:{model:modfun, attributes:["nome"], include:{model:mdsetor, attributes:["setor"]}}})
         const funcionario = await modfun.findOne({where:{idfuncionario: iddofuncionario}, include:{model: mdsetor, attributes:["setor"]}})
 
     if(!funcionario) return res.status(401).json({mensagem:"Usuário não existe"})
@@ -24,10 +25,10 @@ router.get("/:id", verify, async(req, res)=>{
         if(ticket.relator_id != iddofuncionario){
             return res.status(403).json({mensagem: "você não tem autorização para ver os comentários desse ticket"})
         }else{
-           return res.status(200).json(vendocomentarios)
+           return res.status(200).json({escritor:funcionario.nome, comentario:vendocomentarios.comentario})
         }    
     }else{
-           return res.status(200).json(vendocomentarios)
+           return res.status(200).json({escritor:funcionario.nome, comentario:vendocomentarios.comentario})
         } 
         }
     }
