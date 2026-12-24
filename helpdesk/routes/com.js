@@ -8,12 +8,22 @@ const mdsetor = require("../models/modsetor")
 const modfun = require("../models/modfunc")
 const control = require("../controller/conComentario")
 
+
 router.get("/:id", verify, async(req, res)=>{
     try{
         const iddofuncionario = req.iddousuario 
         const idticket = req.params.id
         const ticket = await mdticket.findOne({where: {idticket: idticket}})
-        const vendocomentarios = await mod.findAll({where: {ticket_id: idticket}, attributes:["comentario"],include:{model:modfun, attributes:["nome"], include:{model:mdsetor, attributes:["setor"]}}})
+
+        const vendocomentarios = await mod.finAll({where: {ticket_id: idticket}, attributes: ["escritor_id","comentario"], include: {model: modfun, attributes: ["idfuncionario","nome"]}})
+
+        const obj = {}
+      const comentarios = vendocomentarios.map((com)=>{
+            obj.nome = com.dataValues.funcionario.dataValues.nome
+            obj.comentario = com.dataValues.comentario
+       })
+
+
         const funcionario = await modfun.findOne({where:{idfuncionario: iddofuncionario}, include:{model: mdsetor, attributes:["setor"]}})
 
     if(!funcionario) return res.status(401).json({mensagem:"Usuário não existe"})
@@ -25,10 +35,11 @@ router.get("/:id", verify, async(req, res)=>{
         if(ticket.relator_id != iddofuncionario){
             return res.status(403).json({mensagem: "você não tem autorização para ver os comentários desse ticket"})
         }else{
-           return res.status(200).json({escritor:funcionario.nome, comentario:vendocomentarios.comentario})
+           return res.status(200).json({})
         }    
-    }else{
-           return res.status(200).json({escritor:funcionario.nome, comentario:vendocomentarios.comentario})
+    }else{  
+            console.log(obj)
+           return res.status(200).json({})
         } 
         }
     }
