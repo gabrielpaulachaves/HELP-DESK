@@ -15,14 +15,13 @@ router.get("/:id", verify, async(req, res)=>{
         const idticket = req.params.id
         const ticket = await mdticket.findOne({where: {idticket: idticket}})
 
-        const vendocomentarios = await mod.finAll({where: {ticket_id: idticket}, attributes: ["escritor_id","comentario"], include: {model: modfun, attributes: ["idfuncionario","nome"]}})
+        const vendocomentarios = await mod.findAll({where: {ticket_id: idticket}, attributes: ["escritor_id","comentario"], include: {model: modfun, attributes: ["idfuncionario","nome"]}})
 
-        const obj = {}
       const comentarios = vendocomentarios.map((com)=>{
-            obj.nome = com.dataValues.funcionario.dataValues.nome
-            obj.comentario = com.dataValues.comentario
-       })
+        return {nome: com.dataValues.funcionario.dataValues.nome, comentario: com.dataValues.comentario}
 
+       })
+      
 
         const funcionario = await modfun.findOne({where:{idfuncionario: iddofuncionario}, include:{model: mdsetor, attributes:["setor"]}})
 
@@ -35,11 +34,10 @@ router.get("/:id", verify, async(req, res)=>{
         if(ticket.relator_id != iddofuncionario){
             return res.status(403).json({mensagem: "você não tem autorização para ver os comentários desse ticket"})
         }else{
-           return res.status(200).json({})
+           return res.status(200).json(comentarios)
         }    
     }else{  
-            console.log(obj)
-           return res.status(200).json({})
+           return res.status(200).json(comentarios)
         } 
         }
     }
